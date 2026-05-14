@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi Portal Académico — Finanzas Internacionales</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:       #f7f5f0;
+  --bg2:      #efecea;
+  --bg3:      #e6e2dc;
+  --bg4:      #dbd6ce;
+  --ink:      #1a1816;
+  --ink2:     #3d3830;
+  --ink3:     #7a7268;
+  --ink4:     #b0a898;
+  --gold:     #9a7a2a;
+  --gold2:    #c4a044;
+  --gold-bg:  rgba(154,122,42,0.1);
+  --teal:     #1e6e6a;
+  --teal-bg:  rgba(30,110,106,0.1);
+  --border:   rgba(26,24,22,0.1);
+  --border2:  rgba(26,24,22,0.18);
+  --shadow:   0 2px 16px rgba(26,24,22,0.08);
+  --shadow2:  0 8px 32px rgba(26,24,22,0.14);
+  --font-d: 'Cormorant Garamond', Georgia, serif;
+  --font-b: 'Outfit', sans-serif;
+  --font-m: 'JetBrains Mono', monospace;
+  --r:  6px;
+  --r2: 10px;
+  --r3: 16px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font-b);background:var(--bg);color:var(--ink);min-height:100vh;font-size:14px;}
+::-webkit-scrollbar{width:5px;height:5px;}
+::-webkit-scrollbar-track{background:var(--bg2);}
+::-webkit-scrollbar-thumb{background:var(--bg4);border-radius:3px;}
+
+/* ── TOPBAR ── */
+.topbar{
+  position:sticky;top:0;z-index:80;
+  height:52px;background:rgba(247,245,240,0.92);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 2rem;
+}
+.topbar-logo{font-family:var(--font-d);font-size:17px;font-weight:600;color:var(--ink);cursor:pointer;letter-spacing:.01em;}
+.topbar-logo em{color:var(--gold);font-style:italic;}
+.topbar-nav{display:flex;gap:2px;align-items:center;}
+.nav-link{
+  padding:6px 14px;border-radius:var(--r);border:none;background:transparent;
+  font-family:var(--font-b);font-size:13px;color:var(--ink3);cursor:pointer;
+  transition:all .15s;
+}
+.nav-link:hover{background:var(--bg2);color:var(--ink);}
+.nav-link.active{background:var(--bg3);color:var(--ink);font-weight:500;}
+.topbar-right{display:flex;gap:8px;}
+
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 18px;border-radius:var(--r);font-family:var(--font-b);font-size:13px;font-weight:500;cursor:pointer;border:none;transition:all .18s;white-space:nowrap;text-decoration:none;}
+.btn-gold{background:var(--gold);color:#fff;}
+.btn-gold:hover{background:var(--gold2);}
+.btn-outline{background:transparent;color:var(--ink2);border:1px solid var(--border2);}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold);}
+.btn-ghost{background:transparent;color:var(--ink3);border:none;}
+.btn-ghost:hover{color:var(--ink);}
+.btn-sm{padding:6px 13px;font-size:12px;}
+.btn-icon{width:32px;height:32px;padding:0;justify-content:center;border-radius:var(--r);background:transparent;color:var(--ink3);border:1px solid var(--border);cursor:pointer;font-size:13px;transition:all .18s;display:inline-flex;align-items:center;text-decoration:none;}
+.btn-icon:hover{border-color:var(--gold);color:var(--gold);background:var(--gold-bg);}
+
+/* ── PAGES ── */
+.page{display:none;}
+.page.active{display:block;}
+
+/* ════════════════════════════════════
+   PERFIL
+════════════════════════════════════ */
+.profile-hero{
+  background:var(--ink);
+  color:#f7f5f0;
+  padding:3.5rem 2.5rem 0;
+  position:relative;overflow:hidden;
+}
+.profile-hero::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 80% 50%, rgba(154,122,42,0.12) 0%, transparent 60%);
+  pointer-events:none;
+}
+.profile-hero-inner{max-width:820px;position:relative;}
+.profile-avatar-row{display:flex;align-items:flex-end;gap:1.5rem;margin-bottom:0;}
+.avatar-wrap{
+  width:100px;height:100px;border-radius:50%;
+  border:3px solid var(--gold2);
+  background:var(--ink2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:2.5rem;cursor:pointer;overflow:hidden;
+  position:relative;flex-shrink:0;
+  transition:border-color .2s;
+  margin-bottom:-20px;
+}
+.avatar-wrap:hover .avatar-edit{opacity:1;}
+.avatar-edit{
+  position:absolute;inset:0;background:rgba(0,0,0,0.55);
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;color:#fff;opacity:0;transition:opacity .2s;
+  font-family:var(--font-b);border-radius:50%;
+}
+.avatar-img{width:100%;height:100%;object-fit:cover;}
+#avatar-file-input{display:none;}
+.profile-name-block{padding-bottom:24px;}
+.profile-name{font-family:var(--font-d);font-size:28px;font-weight:700;color:#f7f5f0;line-height:1.2;margin-bottom:4px;}
+.profile-title{font-size:14px;color:rgba(247,245,240,0.6);font-style:italic;}
+.profile-tabs{display:flex;gap:0;margin-top:1.75rem;border-top:1px solid rgba(255,255,255,0.1);}
+.ptab{
+  padding:12px 22px;background:transparent;border:none;
+  font-family:var(--font-b);font-size:13px;color:rgba(247,245,240,0.5);
+  cursor:pointer;transition:all .15s;border-bottom:2px solid transparent;
+  margin-bottom:-1px;
+}
+.ptab:hover{color:rgba(247,245,240,0.8);}
+.ptab.active{color:#f7f5f0;border-bottom-color:var(--gold2);}
+
+.profile-section{max-width:820px;margin:0 auto;padding:2rem 2.5rem;}
+
+/* About */
+.about-card{
+  background:var(--bg);border:1px solid var(--border);
+  border-radius:var(--r2);padding:1.5rem;
+  display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;
+}
+.about-bio{grid-column:1/-1;}
+.about-bio-text{font-size:14px;color:var(--ink2);line-height:1.75;white-space:pre-wrap;}
+.about-bio-placeholder{font-size:14px;color:var(--ink4);line-height:1.75;font-style:italic;}
+.info-row{display:flex;flex-direction:column;gap:10px;}
+.info-item{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--ink2);}
+.info-icon{width:28px;height:28px;background:var(--bg2);border-radius:var(--r);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;}
+.skill-chips{display:flex;flex-wrap:wrap;gap:6px;}
+.skill-chip{font-size:11px;background:var(--gold-bg);color:var(--gold);border:1px solid rgba(154,122,42,0.2);padding:3px 10px;border-radius:20px;}
+
+.section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;}
+.section-label{font-family:var(--font-m);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink4);}
+.divider{height:1px;background:var(--border);margin:0 0 1.5rem;}
+
+/* Stats strip */
+.stats-strip{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:1px;background:var(--border);
+  border:1px solid var(--border);border-radius:var(--r2);overflow:hidden;
+  margin-bottom:1.5rem;
+}
+.stat-cell{background:var(--bg);padding:1rem 1.25rem;text-align:center;}
+.stat-n{font-family:var(--font-d);font-size:24px;font-weight:600;color:var(--gold);}
+.stat-l{font-family:var(--font-m);font-size:9px;text-transform:uppercase;letter-spacing:.1em;color:var(--ink4);margin-top:2px;}
+
+/* Papers list in profile */
+.paper-row{
+  display:flex;align-items:flex-start;gap:1rem;
+  padding:.9rem 0;border-bottom:1px solid var(--border);
+  cursor:pointer;transition:background .15s;
+}
+.paper-row:last-child{border-bottom:none;}
+.paper-row:hover{background:var(--bg2);margin:0 -1rem;padding:.9rem 1rem;border-radius:var(--r);}
+.pr-num{font-family:var(--font-m);font-size:11px;color:var(--ink4);width:20px;flex-shrink:0;padding-top:2px;}
+.pr-body{flex:1;min-width:0;}
+.pr-title{font-family:var(--font-d);font-size:15px;font-weight:600;color:var(--ink);line-height:1.35;margin-bottom:3px;}
+.pr-meta{font-size:12px;color:var(--ink3);display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+.pr-branch{font-size:10px;font-family:var(--font-m);padding:2px 7px;border-radius:20px;}
+.pr-pdf{font-size:10px;font-family:var(--font-m);color:var(--teal);background:var(--teal-bg);padding:2px 7px;border-radius:20px;}
+
+/* Empty profile */
+.profile-empty{
+  text-align:center;padding:3rem 1.5rem;
+  border:2px dashed var(--border2);border-radius:var(--r2);
+  color:var(--ink4);
+}
+.profile-empty-icon{font-size:2rem;opacity:.4;margin-bottom:.75rem;}
+.profile-empty-title{font-family:var(--font-d);font-size:16px;color:var(--ink3);margin-bottom:.4rem;}
+.profile-empty-sub{font-size:12px;}
+
+/* ════════════════════════════════════
+   BIBLIOTECA
+════════════════════════════════════ */
+.library-layout{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 52px);}
+.lib-sidebar{
+  background:var(--bg2);border-right:1px solid var(--border);
+  padding:1.25rem 0;
+  position:sticky;top:52px;height:calc(100vh - 52px);overflow-y:auto;
+}
+.lib-main{padding:1.75rem 2rem;}
+
+.sb-title{font-family:var(--font-m);font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink4);padding:0 1rem;margin-bottom:.5rem;display:block;}
+.sb-search{
+  width:calc(100% - 2rem);margin:0 1rem 1.25rem;display:block;
+  padding:8px 10px;background:var(--bg);border:1px solid var(--border2);
+  border-radius:var(--r);font-family:var(--font-b);font-size:13px;color:var(--ink);
+  transition:border .18s;
+}
+.sb-search:focus{outline:none;border-color:var(--gold);}
+.sb-search::placeholder{color:var(--ink4);}
+.sb-divider{height:1px;background:var(--border);margin:.75rem 0;}
+.branch-btn{
+  display:flex;align-items:center;gap:8px;
+  width:100%;padding:7px 1rem;border:none;background:transparent;
+  color:var(--ink3);font-family:var(--font-b);font-size:13px;cursor:pointer;
+  transition:all .15s;text-align:left;
+}
+.branch-btn:hover{background:var(--bg3);color:var(--ink);}
+.branch-btn.active{background:var(--gold-bg);color:var(--gold);}
+.branch-btn.active .branch-cnt{background:rgba(154,122,42,.15);color:var(--gold);}
+.branch-pip{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+.branch-label{flex:1;}
+.branch-cnt{font-family:var(--font-m);font-size:10px;background:var(--bg3);color:var(--ink4);padding:1px 6px;border-radius:20px;}
+
+.lib-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem;flex-wrap:wrap;gap:.75rem;}
+.lib-title{font-family:var(--font-d);font-size:20px;font-weight:600;color:var(--ink);}
+.lib-title span{font-size:14px;font-family:var(--font-b);font-weight:400;color:var(--ink4);margin-left:6px;}
+.lib-controls{display:flex;gap:8px;align-items:center;}
+.sort-sel{
+  background:var(--bg);border:1px solid var(--border2);color:var(--ink2);
+  padding:6px 10px;border-radius:var(--r);font-size:12px;font-family:var(--font-b);cursor:pointer;
+}
+.sort-sel:focus{outline:none;}
+.view-toggle{display:flex;border:1px solid var(--border2);border-radius:var(--r);overflow:hidden;}
+.vbtn{width:30px;height:30px;border:none;background:transparent;color:var(--ink4);cursor:pointer;font-size:13px;display:flex;align-items:center;justify-content:center;transition:all .15s;}
+.vbtn.active{background:var(--bg3);color:var(--ink);}
+
+.type-filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1.25rem;}
+.type-tag{
+  padding:4px 12px;border-radius:20px;border:1px solid var(--border2);
+  background:transparent;color:var(--ink3);font-size:12px;font-family:var(--font-b);cursor:pointer;transition:all .15s;
+}
+.type-tag:hover{border-color:var(--gold);}
+.type-tag.active{border-color:var(--gold);background:var(--gold-bg);color:var(--gold);}
+
+/* Paper cards */
+.papers-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1rem;}
+.papers-list{display:flex;flex-direction:column;}
+
+.pcard{
+  background:var(--bg);border:1px solid var(--border);border-radius:var(--r2);
+  padding:1.1rem 1.2rem;display:flex;flex-direction:column;gap:.6rem;
+  cursor:pointer;transition:all .18s;position:relative;overflow:hidden;
+  animation:fadeUp .25s ease both;
+}
+.pcard:hover{border-color:var(--border2);box-shadow:var(--shadow2);transform:translateY(-2px);}
+.pcard::before{content:'';position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:0 2px 2px 0;background:var(--accent,var(--gold));}
+.pcard.list-mode{flex-direction:row;border-radius:0;border:none;border-bottom:1px solid var(--border);padding:.9rem 0;transform:none!important;box-shadow:none!important;animation:none;}
+.pcard.list-mode::before{display:none;}
+.pcard.list-mode:hover{background:var(--bg2);padding:.9rem .75rem;margin:0 -.75rem;border-radius:var(--r);}
+.pcard.list-mode .pcard-body{flex:1;min-width:0;}
+.pcard-top{display:flex;justify-content:space-between;align-items:flex-start;gap:6px;}
+.pbadge{font-family:var(--font-m);font-size:9px;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:20px;white-space:nowrap;flex-shrink:0;}
+.pcard-year{font-family:var(--font-m);font-size:11px;color:var(--ink4);}
+.pcard-title{font-family:var(--font-d);font-size:15px;font-weight:600;color:var(--ink);line-height:1.35;}
+.pcard-authors{font-size:12px;color:var(--ink3);font-style:italic;}
+.pcard-abstract{font-size:12px;color:var(--ink4);line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.pcard-tags{display:flex;flex-wrap:wrap;gap:4px;}
+.ptag{font-size:10px;background:var(--bg2);color:var(--ink4);padding:2px 7px;border-radius:20px;border:1px solid var(--border);}
+.pcard-foot{display:flex;justify-content:space-between;align-items:center;padding-top:.5rem;border-top:1px solid var(--border);margin-top:auto;}
+.pcard-journal{font-size:11px;color:var(--ink4);font-style:italic;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px;}
+.pcard-actions{display:flex;gap:4px;align-items:center;flex-shrink:0;}
+.pdf-chip{font-family:var(--font-m);font-size:9px;color:var(--teal);background:var(--teal-bg);padding:2px 7px;border-radius:20px;border:1px solid rgba(30,110,106,.2);}
+
+/* Empty library */
+.lib-empty{text-align:center;padding:5rem 2rem;color:var(--ink4);}
+.lib-empty-icon{font-size:3rem;opacity:.25;margin-bottom:1rem;}
+.lib-empty-title{font-family:var(--font-d);font-size:20px;color:var(--ink3);margin-bottom:.5rem;}
+.lib-empty-sub{font-size:13px;margin-bottom:1.5rem;}
+
+/* ════════════════════════════════════
+   MODALS
+════════════════════════════════════ */
+.overlay{
+  position:fixed;inset:0;z-index:200;
+  background:rgba(26,24,22,0.55);backdrop-filter:blur(4px);
+  display:flex;align-items:center;justify-content:center;
+  padding:1.5rem;
+  opacity:0;pointer-events:none;transition:opacity .2s;
+}
+.overlay.open{opacity:1;pointer-events:all;}
+.panel{
+  background:var(--bg);border:1px solid var(--border2);border-radius:var(--r3);
+  width:100%;max-height:90vh;overflow-y:auto;
+  transform:translateY(16px);transition:transform .22s cubic-bezier(.4,0,.2,1);
+  position:relative;
+}
+.overlay.open .panel{transform:translateY(0);}
+.panel-close{
+  position:absolute;top:1rem;right:1rem;z-index:2;
+  background:var(--bg2);border:none;border-radius:50%;
+  width:30px;height:30px;color:var(--ink3);cursor:pointer;font-size:14px;
+  display:flex;align-items:center;justify-content:center;transition:all .15s;
+}
+.panel-close:hover{background:var(--bg3);color:var(--ink);}
+
+/* Edit Profile Modal */
+#edit-profile-overlay .panel{max-width:580px;}
+.ep-head{padding:1.5rem 1.75rem 1rem;border-bottom:1px solid var(--border);}
+.ep-title{font-family:var(--font-d);font-size:18px;font-weight:700;color:var(--ink);}
+.ep-body{padding:1.5rem 1.75rem;}
+.ep-avatar-row{display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem;}
+.ep-avatar-preview{
+  width:72px;height:72px;border-radius:50%;border:2px solid var(--border2);
+  background:var(--bg3);display:flex;align-items:center;justify-content:center;
+  font-size:1.75rem;overflow:hidden;cursor:pointer;flex-shrink:0;
+}
+.ep-avatar-preview img{width:100%;height:100%;object-fit:cover;}
+
+/* Add Paper Modal */
+#add-overlay .panel{max-width:680px;}
+.add-head{padding:1.5rem 1.75rem 1rem;border-bottom:1px solid var(--border);}
+.add-title{font-family:var(--font-d);font-size:18px;font-weight:700;color:var(--ink);}
+.add-sub{font-size:12px;color:var(--ink4);margin-top:3px;}
+.tab-row{display:flex;border-bottom:1px solid var(--border);padding:0 1.75rem;}
+.tab-btn{padding:10px 16px;background:transparent;border:none;border-bottom:2px solid transparent;color:var(--ink4);font-size:13px;font-family:var(--font-b);cursor:pointer;transition:all .15s;margin-bottom:-1px;}
+.tab-btn.active{color:var(--gold);border-bottom-color:var(--gold);}
+.tab-pane{display:none;padding:1.5rem 1.75rem 1.75rem;}
+.tab-pane.active{display:block;}
+
+/* Drop zone */
+.drop-zone{
+  border:2px dashed var(--border2);border-radius:var(--r2);
+  padding:2.5rem 1.5rem;text-align:center;cursor:pointer;
+  transition:all .2s;position:relative;
+}
+.drop-zone.dragover{border-color:var(--gold);background:var(--gold-bg);}
+.drop-zone input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;}
+.drop-icon{font-size:2rem;opacity:.3;margin-bottom:.6rem;}
+.drop-title{font-size:14px;font-weight:500;color:var(--ink);margin-bottom:.25rem;}
+.drop-sub{font-size:12px;color:var(--ink4);}
+.file-preview{
+  background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);
+  padding:.75rem 1rem;display:flex;align-items:center;gap:.75rem;margin-top:.75rem;
+}
+.fp-name{font-size:13px;font-weight:500;color:var(--ink);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.fp-size{font-size:11px;color:var(--ink4);font-family:var(--font-m);}
+.progress-bar{height:2px;background:var(--bg3);border-radius:1px;overflow:hidden;margin-top:8px;}
+.progress-fill{height:100%;background:var(--gold);border-radius:1px;transition:width .3s;}
+
+/* Form fields */
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.fg-full{grid-column:1/-1;}
+.fl{font-family:var(--font-m);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink4);margin-bottom:4px;display:block;}
+.fi,.fs,.ft{
+  width:100%;padding:9px 11px;background:var(--bg);
+  border:1px solid var(--border2);border-radius:var(--r);
+  color:var(--ink);font-family:var(--font-b);font-size:13px;transition:border .18s;
+}
+.fi:focus,.fs:focus,.ft:focus{outline:none;border-color:var(--gold);}
+.fi::placeholder,.ft::placeholder{color:var(--ink4);}
+.ft{resize:vertical;min-height:80px;}
+.fs option{background:var(--bg);}
+.doi-row{display:flex;gap:8px;align-items:flex-end;}
+.doi-row .fi{flex:1;}
+.doi-status{font-size:11px;font-family:var(--font-m);margin-top:4px;min-height:16px;}
+.doi-ok{color:var(--teal);}
+.doi-err{color:#c0392b;}
+.doi-loading{color:var(--gold);}
+.form-actions{display:flex;gap:8px;justify-content:flex-end;padding:1rem 1.75rem;border-top:1px solid var(--border);}
+
+/* Detail modal */
+#detail-overlay .panel{max-width:720px;}
+.det-head{padding:1.75rem 2rem 1.25rem;border-bottom:1px solid var(--border);}
+.det-badge-row{margin-bottom:.75rem;}
+.det-title{font-family:var(--font-d);font-size:22px;font-weight:700;color:var(--ink);line-height:1.3;margin-bottom:.4rem;}
+.det-authors{font-size:13px;color:var(--ink3);font-style:italic;}
+.det-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:1.25rem 2rem;border-bottom:1px solid var(--border);}
+.dmet{background:var(--bg2);border-radius:var(--r);padding:.75rem;text-align:center;}
+.dmet-n{font-family:var(--font-d);font-size:20px;font-weight:600;color:var(--gold);}
+.dmet-l{font-family:var(--font-m);font-size:9px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink4);margin-top:2px;}
+.det-body{padding:1.5rem 2rem;}
+.dsec{margin-bottom:1.25rem;}
+.dsec h4{font-family:var(--font-m);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink4);margin-bottom:.5rem;}
+.dsec p{font-size:13px;color:var(--ink2);line-height:1.7;}
+.det-foot{display:flex;gap:8px;flex-wrap:wrap;padding:1rem 2rem;border-top:1px solid var(--border);}
+
+/* PDF viewer modal */
+#pdf-overlay .panel{max-width:880px;}
+.pdf-bar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:.75rem 1.25rem;border-bottom:1px solid var(--border);gap:.75rem;flex-wrap:wrap;
+}
+.pdf-bar-title{font-size:13px;font-weight:500;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:380px;}
+.pdf-nav{display:flex;align-items:center;gap:8px;font-family:var(--font-m);font-size:12px;color:var(--ink3);}
+#pdf-canvas-wrap{padding:.75rem 1rem 1rem;overflow-y:auto;max-height:74vh;display:flex;flex-direction:column;align-items:center;gap:.5rem;}
+#pdf-canvas{max-width:100%;border-radius:4px;display:block;box-shadow:var(--shadow);}
+
+/* Notes */
+.notes-area{
+  width:100%;min-height:100px;resize:vertical;
+  background:var(--bg2);border:1px solid var(--border2);border-radius:var(--r);
+  padding:.85rem 1rem;color:var(--ink);font-family:var(--font-b);font-size:13px;
+  transition:border .18s;
+}
+.notes-area:focus{outline:none;border-color:var(--gold);}
+.notes-area::placeholder{color:var(--ink4);}
+.notes-saved{font-family:var(--font-m);font-size:10px;color:var(--teal);opacity:0;transition:opacity .3s;}
+.notes-saved.show{opacity:1;}
+
+/* Toast */
+.toast{
+  position:fixed;bottom:1.5rem;right:1.5rem;z-index:999;
+  background:var(--ink);color:#f7f5f0;border-radius:var(--r2);
+  padding:.7rem 1.2rem;font-size:13px;
+  transform:translateY(60px);opacity:0;transition:all .25s cubic-bezier(.4,0,.2,1);
+  display:flex;align-items:center;gap:.5rem;max-width:300px;
+}
+.toast.show{transform:none;opacity:1;}
+.toast.ok::before{content:'✓';color:#6fcf97;}
+.toast.err::before{content:'✕';color:#eb5757;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+
+@media(max-width:768px){
+  .library-layout{grid-template-columns:1fr;}
+  .lib-sidebar{position:static;height:auto;border-right:none;border-bottom:1px solid var(--border);}
+  .papers-grid{grid-template-columns:1fr;}
+  .det-metrics{grid-template-columns:1fr 1fr;}
+  .fg{grid-template-columns:1fr;}
+  .about-card{grid-template-columns:1fr;}
+  .topbar-nav{display:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<nav class="topbar">
+  <div class="topbar-logo" onclick="goPage('profile')">Mi Portal <em>Académico</em></div>
+  <div class="topbar-nav">
+    <button class="nav-link active" id="nav-profile" onclick="goPage('profile')">Perfil</button>
+    <button class="nav-link" id="nav-library" onclick="goPage('library')">Biblioteca</button>
+  </div>
+  <div class="topbar-right">
+    <button class="btn btn-gold btn-sm" onclick="openAdd()">+ Añadir paper</button>
+  </div>
+</nav>
+
+<!-- ══════════════ PERFIL ══════════════ -->
+<div class="page active" id="page-profile">
+
+  <!-- Hero / Cabecera -->
+  <div class="profile-hero">
+    <div class="profile-hero-inner">
+      <div class="profile-avatar-row">
+        <div class="avatar-wrap" onclick="document.getElementById('avatar-file-input').click()" title="Cambiar foto">
+          <span id="avatar-emoji">👤</span>
+          <img id="avatar-img" class="avatar-img" src="" alt="Foto de perfil" style="display:none;">
+          <div class="avatar-edit">Cambiar</div>
+        </div>
+        <input type="file" id="avatar-file-input" accept="image/*" onchange="handleAvatar(this.files[0])">
+        <div class="profile-name-block">
+          <div class="profile-name" id="display-name">Tu Nombre</div>
+          <div class="profile-title" id="display-title">Investigador en Finanzas Internacionales</div>
+        </div>
+      </div>
+      <div class="profile-tabs">
+        <button class="ptab active" data-tab="about" onclick="switchProfileTab('about')">Sobre mí</button>
+        <button class="ptab" data-tab="research" onclick="switchProfileTab('research')">Investigaciones</button>
+        <button class="ptab" data-tab="stats" onclick="switchProfileTab('stats')">Estadísticas</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT TAB -->
+  <div id="ptab-about" class="profile-section" style="display:block;">
+    <div class="section-header" style="margin-bottom:.75rem;">
+      <span class="section-label">Información personal</span>
+      <button class="btn btn-outline btn-sm" onclick="openEditProfile()">✎ Editar perfil</button>
+    </div>
+    <div class="about-card">
+      <div class="about-bio">
+        <div id="bio-display" class="about-bio-placeholder">Haz clic en "Editar perfil" para añadir tu biografía académica, áreas de investigación y trayectoria.</div>
+      </div>
+      <div class="info-row" id="info-row">
+        <div class="info-item"><span class="info-icon">🏛</span><span id="info-inst" style="color:var(--ink4);font-style:italic;">Institución no especificada</span></div>
+        <div class="info-item"><span class="info-icon">📍</span><span id="info-loc" style="color:var(--ink4);font-style:italic;">Ubicación no especificada</span></div>
+        <div class="info-item"><span class="info-icon">✉️</span><span id="info-email" style="color:var(--ink4);font-style:italic;">Email no especificado</span></div>
+        <div class="info-item"><span class="info-icon">🔗</span><span id="info-web" style="color:var(--ink4);font-style:italic;">Web no especificada</span></div>
+      </div>
+      <div>
+        <div class="section-label" style="margin-bottom:.5rem;">Áreas de especialización</div>
+        <div class="skill-chips" id="skills-display">
+          <span style="font-size:12px;color:var(--ink4);font-style:italic;">Sin especificar — edita tu perfil para añadir</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESEARCH TAB -->
+  <div id="ptab-research" class="profile-section" style="display:none;">
+    <div class="section-header">
+      <span class="section-label">Mis papers</span>
+      <button class="btn btn-outline btn-sm" onclick="openAdd()">+ Añadir</button>
+    </div>
+    <div id="profile-papers-list"></div>
+  </div>
+
+  <!-- STATS TAB -->
+  <div id="ptab-stats" class="profile-section" style="display:none;">
+    <div class="section-label" style="margin-bottom:.75rem;">Resumen de actividad</div>
+    <div class="stats-strip" id="stats-strip">
+      <div class="stat-cell"><div class="stat-n" id="s-total">0</div><div class="stat-l">Papers</div></div>
+      <div class="stat-cell"><div class="stat-n" id="s-pdf">0</div><div class="stat-l">Con PDF</div></div>
+      <div class="stat-cell"><div class="stat-n" id="s-citas">0</div><div class="stat-l">Citas totales</div></div>
+      <div class="stat-cell"><div class="stat-n" id="s-years">—</div><div class="stat-l">Cobertura</div></div>
+    </div>
+    <div class="section-label" style="margin-bottom:.75rem;">Por rama temática</div>
+    <div id="branch-stats"></div>
+  </div>
+
+</div>
+
+<!-- ══════════════ BIBLIOTECA ══════════════ -->
+<div class="page" id="page-library">
+  <div class="library-layout">
+    <!-- Sidebar -->
+    <aside class="lib-sidebar">
+      <input type="text" class="sb-search" placeholder="🔍 Buscar papers..." id="search-inp" oninput="applyFilters()">
+      <span class="sb-title">Rama temática</span>
+      <div id="branch-list"></div>
+    </aside>
+    <!-- Main -->
+    <div class="lib-main">
+      <div class="lib-header">
+        <div class="lib-title">Biblioteca <span id="result-count"></span></div>
+        <div class="lib-controls">
+          <select class="sort-sel" id="sort-sel" onchange="applyFilters()">
+            <option value="added-desc">Más recientes</option>
+            <option value="year-desc">Año ↓</option>
+            <option value="year-asc">Año ↑</option>
+            <option value="citas-desc">Más citados</option>
+            <option value="title-asc">A–Z</option>
+          </select>
+          <div class="view-toggle">
+            <button class="vbtn active" id="vg" onclick="setView('grid')" title="Cuadrícula">⊞</button>
+            <button class="vbtn" id="vl" onclick="setView('list')" title="Lista">≡</button>
+          </div>
+        </div>
+      </div>
+      <div class="type-filters" id="type-filters"></div>
+      <div id="papers-container" class="papers-grid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ EDIT PROFILE MODAL ══ -->
+<div class="overlay" id="edit-profile-overlay" onclick="closeOv(event,'edit-profile-overlay')">
+  <div class="panel">
+    <button class="panel-close" onclick="closeOv(null,'edit-profile-overlay')">✕</button>
+    <div class="ep-head"><div class="ep-title">Editar perfil</div></div>
+    <div class="ep-body">
+      <div class="ep-avatar-row">
+        <div class="ep-avatar-preview" onclick="document.getElementById('avatar-file-input').click()" id="ep-avatar-preview">👤</div>
+        <div>
+          <div style="font-size:13px;font-weight:500;color:var(--ink);margin-bottom:3px;">Foto de perfil</div>
+          <div style="font-size:12px;color:var(--ink4);">Haz clic en la imagen para cambiarla</div>
+        </div>
+      </div>
+      <div class="fg">
+        <div class="form-group"><label class="fl">Nombre completo</label><input class="fi" id="ep-name" placeholder="Tu nombre completo"></div>
+        <div class="form-group"><label class="fl">Título / Cargo</label><input class="fi" id="ep-title" placeholder="Investigador, PhD Candidate..."></div>
+        <div class="form-group"><label class="fl">Institución</label><input class="fi" id="ep-inst" placeholder="Universidad, Centro de investigación..."></div>
+        <div class="form-group"><label class="fl">Ubicación</label><input class="fi" id="ep-loc" placeholder="Ciudad, País"></div>
+        <div class="form-group"><label class="fl">Email de contacto</label><input class="fi" id="ep-email" type="email" placeholder="correo@dominio.com"></div>
+        <div class="form-group"><label class="fl">Sitio web / ORCID</label><input class="fi" id="ep-web" placeholder="https://orcid.org/..."></div>
+        <div class="fg-full form-group"><label class="fl">Biografía académica</label><textarea class="ft" id="ep-bio" style="min-height:100px;" placeholder="Describe tu trayectoria, intereses de investigación, proyectos actuales..."></textarea></div>
+        <div class="fg-full form-group"><label class="fl">Áreas de especialización (separadas por coma)</label><input class="fi" id="ep-skills" placeholder="Tipos de cambio, Riesgo soberano, Macrofinanzas..."></div>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button class="btn btn-ghost" onclick="closeOv(null,'edit-profile-overlay')">Cancelar</button>
+      <button class="btn btn-gold" onclick="saveProfile()">Guardar cambios</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ ADD PAPER MODAL ══ -->
+<div class="overlay" id="add-overlay" onclick="closeOv(event,'add-overlay')">
+  <div class="panel">
+    <button class="panel-close" onclick="closeOv(null,'add-overlay')">✕</button>
+    <div class="add-head">
+      <div class="add-title">Añadir paper a la biblioteca</div>
+      <div class="add-sub">Sube un PDF o introduce los datos manualmente. Se guarda de forma permanente en tu navegador.</div>
+    </div>
+    <div class="tab-row">
+      <button class="tab-btn active" data-tab="tab-pdf" onclick="switchAddTab(this,'tab-pdf')">📄 Subir PDF</button>
+      <button class="tab-btn" data-tab="tab-manual" onclick="switchAddTab(this,'tab-manual')">✏️ Manual / DOI</button>
+    </div>
+
+    <!-- PDF TAB -->
+    <div class="tab-pane active" id="tab-pdf">
+      <div class="drop-zone" id="drop-zone">
+        <input type="file" id="pdf-input" accept=".pdf" onchange="handleFile(this.files[0])">
+        <div class="drop-icon">📂</div>
+        <div class="drop-title">Arrastra tu PDF aquí</div>
+        <div class="drop-sub">o haz clic para seleccionar · Máx 50 MB</div>
+      </div>
+      <div id="file-preview-box"></div>
+      <div id="progress-box" style="display:none;margin-top:.6rem;">
+        <div style="font-size:11px;color:var(--ink4);margin-bottom:4px;" id="progress-label">Leyendo PDF...</div>
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+      </div>
+      <div style="height:1px;background:var(--border);margin:1.25rem 0;"></div>
+      <div class="fg">
+        <div class="fg-full form-group"><label class="fl">Título *</label><input class="fi" id="p-title" placeholder="Título del paper"></div>
+        <div class="form-group"><label class="fl">Autores</label><input class="fi" id="p-authors" placeholder="Apellido, N.; Apellido, N."></div>
+        <div class="form-group"><label class="fl">Año</label><input class="fi" id="p-year" type="number" min="1980" max="2026" placeholder="2024"></div>
+        <div class="form-group"><label class="fl">Rama temática *</label><select class="fs" id="p-branch"></select></div>
+        <div class="form-group"><label class="fl">Tipo</label><select class="fs" id="p-type"><option>Empírico</option><option>Teórico</option><option>Working Paper</option><option>Revisión sistemática</option><option>Caso de estudio</option><option>Meta-análisis</option></select></div>
+        <div class="form-group"><label class="fl">Citas</label><input class="fi" id="p-citas" type="number" min="0" placeholder="0"></div>
+        <div class="fg-full form-group"><label class="fl">Revista / Institución</label><input class="fi" id="p-journal" placeholder="Journal of Finance, IMF, NBER..."></div>
+        <div class="fg-full form-group"><label class="fl">Abstract</label><textarea class="ft" id="p-abstract" placeholder="Resumen del paper..."></textarea></div>
+        <div class="fg-full form-group"><label class="fl">Hallazgos principales</label><textarea class="ft" id="p-findings" style="min-height:65px;" placeholder="Conclusiones clave..."></textarea></div>
+        <div class="fg-full form-group"><label class="fl">Palabras clave (separadas por coma)</label><input class="fi" id="p-tags" placeholder="tipo de cambio, riesgo, LATAM..."></div>
+        <div class="fg-full form-group"><label class="fl">DOI / URL</label><input class="fi" id="p-doi" placeholder="https://doi.org/10.xxxx/..."></div>
+      </div>
+    </div>
+
+    <!-- MANUAL TAB -->
+    <div class="tab-pane" id="tab-manual">
+      <div style="margin-bottom:1.25rem;">
+        <label class="fl">Autocompletar desde DOI</label>
+        <div class="doi-row">
+          <input class="fi" id="doi-inp" placeholder="10.xxxx/... o URL completa del DOI">
+          <button class="btn btn-outline btn-sm" onclick="lookupDOI()" id="doi-btn">Buscar</button>
+        </div>
+        <div class="doi-status" id="doi-status"></div>
+      </div>
+      <div style="height:1px;background:var(--border);margin-bottom:1.25rem;"></div>
+      <div class="fg">
+        <div class="fg-full form-group"><label class="fl">Título *</label><input class="fi" id="m-title" placeholder="Título completo del paper"></div>
+        <div class="form-group"><label class="fl">Autores</label><input class="fi" id="m-authors" placeholder="Apellido, N.; Apellido, N."></div>
+        <div class="form-group"><label class="fl">Año</label><input class="fi" id="m-year" type="number" min="1980" max="2026" placeholder="2024"></div>
+        <div class="form-group"><label class="fl">Rama temática *</label><select class="fs" id="m-branch"></select></div>
+        <div class="form-group"><label class="fl">Tipo</label><select class="fs" id="m-type"><option>Empírico</option><option>Teórico</option><option>Working Paper</option><option>Revisión sistemática</option><option>Caso de estudio</option><option>Meta-análisis</option></select></div>
+        <div class="form-group"><label class="fl">Citas</label><input class="fi" id="m-citas" type="number" min="0" placeholder="0"></div>
+        <div class="fg-full form-group"><label class="fl">Revista / Institución</label><input class="fi" id="m-journal" placeholder="Journal of Finance, IMF, NBER..."></div>
+        <div class="fg-full form-group"><label class="fl">Abstract</label><textarea class="ft" id="m-abstract" placeholder="Resumen del paper..."></textarea></div>
+        <div class="fg-full form-group"><label class="fl">Hallazgos principales</label><textarea class="ft" id="m-findings" style="min-height:65px;" placeholder="Conclusiones clave..."></textarea></div>
+        <div class="fg-full form-group"><label class="fl">Palabras clave (separadas por coma)</label><input class="fi" id="m-tags" placeholder="tipo de cambio, riesgo, LATAM..."></div>
+        <div class="fg-full form-group"><label class="fl">DOI / URL del paper</label><input class="fi" id="m-doi" placeholder="https://doi.org/10.xxxx/..."></div>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button class="btn btn-ghost" onclick="closeOv(null,'add-overlay')">Cancelar</button>
+      <button class="btn btn-gold" onclick="savePaper()">Guardar paper</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ DETAIL MODAL ══ -->
+<div class="overlay" id="detail-overlay" onclick="closeOv(event,'detail-overlay')">
+  <div class="panel" id="detail-panel"></div>
+</div>
+
+<!-- ══ PDF VIEWER ══ -->
+<div class="overlay" id="pdf-overlay" onclick="closeOv(event,'pdf-overlay')">
+  <div class="panel" style="max-width:880px;">
+    <button class="panel-close" onclick="closeOv(null,'pdf-overlay')">✕</button>
+    <div class="pdf-bar">
+      <div class="pdf-bar-title" id="pdf-bar-title">—</div>
+      <div class="pdf-nav">
+        <button class="btn-icon" onclick="pdfPage(-1)">‹</button>
+        <span id="pdf-info">1 / 1</span>
+        <button class="btn-icon" onclick="pdfPage(1)">›</button>
+        <select class="sort-sel" id="pdf-zoom" onchange="renderPage()" style="margin-left:6px;">
+          <option value="0.7">70%</option><option value="1" selected>100%</option>
+          <option value="1.3">130%</option><option value="1.6">160%</option>
+        </select>
+      </div>
+    </div>
+    <div id="pdf-canvas-wrap"><canvas id="pdf-canvas"></canvas></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+if(typeof pdfjsLib!=='undefined') pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+// ── BRANCHES ──
+const BRANCHES=[
+  {id:'all',   name:'Todos',               color:'#9a7a2a',pip:'#9a7a2a'},
+  {id:'fx',    name:'Tipos de cambio',      color:'#2a5ea8',pip:'#2a5ea8'},
+  {id:'macro', name:'Macrofinanzas',        color:'#1e6e6a',pip:'#1e6e6a'},
+  {id:'mercado',name:'Mercados de capitales',color:'#5a3ab0',pip:'#5a3ab0'},
+  {id:'riesgo',name:'Riesgo financiero',    color:'#b83a3a',pip:'#b83a3a'},
+  {id:'deuda', name:'Deuda soberana',       color:'#3a7a42',pip:'#3a7a42'},
+  {id:'fdi',   name:'Inversión extranjera', color:'#a07020',pip:'#a07020'},
+  {id:'banca', name:'Banca internacional',  color:'#3a5070',pip:'#3a5070'},
+  {id:'cripto',name:'Criptofinanzas',       color:'#a03070',pip:'#a03070'},
+];
+const BM={};BRANCHES.forEach(b=>BM[b.id]=b);
+const TYPES=['Empírico','Teórico','Working Paper','Revisión sistemática','Caso de estudio','Meta-análisis'];
+
+// ── INDEXEDDB ──
+let db;
+function openDB(){
+  return new Promise((res,rej)=>{
+    const r=indexedDB.open('finresearch_v2',1);
+    r.onupgradeneeded=e=>{
+      const d=e.target.result;
+      if(!d.objectStoreNames.contains('papers')) d.createObjectStore('papers',{keyPath:'id'});
+      if(!d.objectStoreNames.contains('pdfs'))   d.createObjectStore('pdfs',{keyPath:'id'});
+      if(!d.objectStoreNames.contains('profile'))d.createObjectStore('profile',{keyPath:'key'});
+    };
+    r.onsuccess=e=>{db=e.target.result;res(db);};
+    r.onerror=e=>rej(e.target.error);
+  });
+}
+const dbGet=(s,k)=>new Promise((res,rej)=>{const r=db.transaction(s,'readonly').objectStore(s).get(k);r.onsuccess=e=>res(e.target.result);r.onerror=e=>rej(e);});
+const dbAll=(s)=>new Promise((res,rej)=>{const r=db.transaction(s,'readonly').objectStore(s).getAll();r.onsuccess=e=>res(e.target.result);r.onerror=e=>rej(e);});
+const dbPut=(s,o)=>new Promise((res,rej)=>{const r=db.transaction(s,'readwrite').objectStore(s).put(o);r.onsuccess=e=>res(e.target.result);r.onerror=e=>rej(e);});
+const dbDel=(s,k)=>new Promise((res,rej)=>{const r=db.transaction(s,'readwrite').objectStore(s).delete(k);r.onsuccess=()=>res();r.onerror=e=>rej(e);});
+
+// ── STATE ──
+let papers=[], profile={}, currentBranch='all', currentView='grid';
+let addedFile=null, pdfDoc=null, pdfPage_=1;
+
+// ── INIT ──
+async function init(){
+  await openDB();
+  papers=await dbAll('papers');
+  const p=await dbGet('profile','main');
+  if(p) profile=p.data;
+  applyProfile();
+  buildBranchList();
+  buildTypeFilters();
+  populateBranchSelects();
+  applyFilters();
+  renderProfilePapers();
+  renderStats();
+  setupDrop();
+}
+
+// ── NAVIGATION ──
+function goPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  document.querySelectorAll('.nav-link').forEach(n=>n.classList.remove('active'));
+  document.getElementById('nav-'+id).classList.add('active');
+  if(id==='library'){applyFilters();buildBranchList();}
+  if(id==='profile'){renderProfilePapers();renderStats();}
+}
+
+// ── PROFILE ──
+function applyProfile(){
+  document.getElementById('display-name').textContent=profile.name||'Tu Nombre';
+  document.getElementById('display-title').textContent=profile.title||'Investigador en Finanzas Internacionales';
+
+  const bio=document.getElementById('bio-display');
+  if(profile.bio&&profile.bio.trim()){
+    bio.className='about-bio-text';bio.textContent=profile.bio;
+  } else {
+    bio.className='about-bio-placeholder';bio.textContent='Haz clic en "Editar perfil" para añadir tu biografía académica, áreas de investigación y trayectoria.';
+  }
+
+  document.getElementById('info-inst').textContent=profile.institution||'Institución no especificada';
+  document.getElementById('info-inst').style.color=profile.institution?'var(--ink2)':'var(--ink4)';
+  document.getElementById('info-inst').style.fontStyle=profile.institution?'normal':'italic';
+  document.getElementById('info-loc').textContent=profile.location||'Ubicación no especificada';
+  document.getElementById('info-loc').style.color=profile.location?'var(--ink2)':'var(--ink4)';
+  document.getElementById('info-loc').style.fontStyle=profile.location?'normal':'italic';
+  document.getElementById('info-email').textContent=profile.email||'Email no especificado';
+  document.getElementById('info-email').style.color=profile.email?'var(--ink2)':'var(--ink4)';
+  document.getElementById('info-email').style.fontStyle=profile.email?'normal':'italic';
+  document.getElementById('info-web').textContent=profile.web||'Web no especificada';
+  document.getElementById('info-web').style.color=profile.web?'var(--gold)':'var(--ink4)';
+  document.getElementById('info-web').style.fontStyle=profile.web?'normal':'italic';
+
+  const skills=document.getElementById('skills-display');
+  if(profile.skills&&profile.skills.length){
+    skills.innerHTML=profile.skills.map(s=>`<span class="skill-chip">${s}</span>`).join('');
+  } else {
+    skills.innerHTML='<span style="font-size:12px;color:var(--ink4);font-style:italic;">Sin especificar — edita tu perfil para añadir</span>';
+  }
+
+  // Avatar
+  if(profile.avatarDataURL){
+    document.getElementById('avatar-emoji').style.display='none';
+    const img=document.getElementById('avatar-img');
+    img.style.display='block';img.src=profile.avatarDataURL;
+    const epPrev=document.getElementById('ep-avatar-preview');
+    epPrev.innerHTML=`<img src="${profile.avatarDataURL}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">`;
+  }
+  // Topbar name
+  document.querySelector('.topbar-logo').innerHTML=`${profile.name||'Mi Portal'} <em>Académico</em>`;
+}
+
+function openEditProfile(){
+  document.getElementById('ep-name').value=profile.name||'';
+  document.getElementById('ep-title').value=profile.title||'';
+  document.getElementById('ep-inst').value=profile.institution||'';
+  document.getElementById('ep-loc').value=profile.location||'';
+  document.getElementById('ep-email').value=profile.email||'';
+  document.getElementById('ep-web').value=profile.web||'';
+  document.getElementById('ep-bio').value=profile.bio||'';
+  document.getElementById('ep-skills').value=(profile.skills||[]).join(', ');
+  openOv('edit-profile-overlay');
+}
+
+async function saveProfile(){
+  profile.name=document.getElementById('ep-name').value.trim();
+  profile.title=document.getElementById('ep-title').value.trim();
+  profile.institution=document.getElementById('ep-inst').value.trim();
+  profile.location=document.getElementById('ep-loc').value.trim();
+  profile.email=document.getElementById('ep-email').value.trim();
+  profile.web=document.getElementById('ep-web').value.trim();
+  profile.bio=document.getElementById('ep-bio').value.trim();
+  const sk=document.getElementById('ep-skills').value;
+  profile.skills=sk?sk.split(',').map(s=>s.trim()).filter(Boolean):[];
+  await dbPut('profile',{key:'main',data:profile});
+  applyProfile();
+  closeOv(null,'edit-profile-overlay');
+  showToast('Perfil actualizado','ok');
+}
+
+function handleAvatar(file){
+  if(!file) return;
+  const reader=new FileReader();
+  reader.onload=async e=>{
+    profile.avatarDataURL=e.target.result;
+    await dbPut('profile',{key:'main',data:profile});
+    applyProfile();
+    showToast('Foto actualizada','ok');
+  };
+  reader.readAsDataURL(file);
+}
+
+function switchProfileTab(tab){
+  document.querySelectorAll('.ptab').forEach(t=>t.classList.remove('active'));
+  document.querySelector(`.ptab[data-tab="${tab}"]`).classList.add('active');
+  ['about','research','stats'].forEach(t=>{
+    document.getElementById('ptab-'+t).style.display=t===tab?'block':'none';
+  });
+  if(tab==='research') renderProfilePapers();
+  if(tab==='stats') renderStats();
+}
+
+function renderProfilePapers(){
+  const el=document.getElementById('profile-papers-list');
+  if(!papers.length){
+    el.innerHTML=`<div class="profile-empty">
+      <div class="profile-empty-icon">📚</div>
+      <div class="profile-empty-title">Aún no tienes papers</div>
+      <div class="profile-empty-sub">Usa el botón "Añadir paper" para comenzar tu biblioteca.</div>
+    </div>`;return;
+  }
+  const sorted=[...papers].sort((a,b)=>b.addedAt-a.addedAt);
+  el.innerHTML=sorted.map((p,i)=>{
+    const b=BM[p.branch]||BM.all;
+    return `<div class="paper-row" onclick="openDetail(${p.id})">
+      <span class="pr-num">${i+1}</span>
+      <div class="pr-body">
+        <div class="pr-title">${p.title}</div>
+        <div class="pr-meta">
+          <span>${p.authors}</span>
+          <span>·</span><span>${p.year}</span>
+          <span class="pr-branch" style="background:${b.color}18;color:${b.color};">${b.name}</span>
+          ${p.hasPDF?'<span class="pr-pdf">PDF</span>':''}
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderStats(){
+  document.getElementById('s-total').textContent=papers.length;
+  document.getElementById('s-pdf').textContent=papers.filter(p=>p.hasPDF).length;
+  document.getElementById('s-citas').textContent=papers.reduce((s,p)=>s+(p.citas||0),0).toLocaleString('es-CL');
+  const yrs=papers.map(p=>p.year).filter(Boolean);
+  document.getElementById('s-years').textContent=yrs.length?`${Math.min(...yrs)}–${Math.max(...yrs)}`:'—';
+
+  const bsEl=document.getElementById('branch-stats');
+  const brs=BRANCHES.filter(b=>b.id!=='all');
+  bsEl.innerHTML=brs.map(b=>{
+    const cnt=papers.filter(p=>p.branch===b.id).length;
+    if(!cnt) return '';
+    const pct=Math.round(cnt/papers.length*100);
+    return `<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+      <span style="width:140px;font-size:13px;color:var(--ink2);">${b.name}</span>
+      <div style="flex:1;height:6px;background:var(--bg3);border-radius:3px;overflow:hidden;">
+        <div style="width:${pct}%;height:100%;background:${b.color};border-radius:3px;transition:width .4s;"></div>
+      </div>
+      <span style="font-family:var(--font-m);font-size:11px;color:var(--ink4);width:40px;text-align:right;">${cnt} (${pct}%)</span>
+    </div>`;
+  }).join('');
+  if(!bsEl.innerHTML.trim()) bsEl.innerHTML='<div style="color:var(--ink4);font-size:13px;font-style:italic;">Sin datos aún.</div>';
+}
+
+// ── LIBRARY ──
+function buildBranchList(){
+  const el=document.getElementById('branch-list');
+  el.innerHTML=BRANCHES.map(b=>{
+    const cnt=b.id==='all'?papers.length:papers.filter(p=>p.branch===b.id).length;
+    return `<button class="branch-btn${currentBranch===b.id?' active':''}" onclick="selectBranch('${b.id}')">
+      <span class="branch-pip" style="background:${b.pip};"></span>
+      <span class="branch-label">${b.name}</span>
+      <span class="branch-cnt">${cnt}</span>
+    </button>`;
+  }).join('');
+}
+
+function selectBranch(id){
+  currentBranch=id;buildBranchList();applyFilters();
+}
+
+function buildTypeFilters(){
+  const el=document.getElementById('type-filters');
+  el.innerHTML=`<button class="type-tag active" data-t="all" onclick="toggleType(this)">Todos</button>`+
+    TYPES.map(t=>`<button class="type-tag" data-t="${t}" onclick="toggleType(this)">${t}</button>`).join('');
+}
+function toggleType(btn){
+  if(btn.dataset.t==='all'){
+    document.querySelectorAll('.type-tag').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+  } else {
+    document.querySelector('.type-tag[data-t="all"]').classList.remove('active');
+    btn.classList.toggle('active');
+    if(!document.querySelector('.type-tag.active:not([data-t="all"])')){
+      document.querySelector('.type-tag[data-t="all"]').classList.add('active');
+    }
+  }
+  applyFilters();
+}
+function getActiveTypes(){
+  if(document.querySelector('.type-tag[data-t="all"]')?.classList.contains('active')) return null;
+  return Array.from(document.querySelectorAll('.type-tag.active:not([data-t="all"])')).map(b=>b.dataset.t);
+}
+
+function applyFilters(){
+  const q=(document.getElementById('search-inp')?.value||'').toLowerCase();
+  const types=getActiveTypes();
+  const sort=document.getElementById('sort-sel')?.value||'added-desc';
+  let list=papers.filter(p=>{
+    if(currentBranch!=='all'&&p.branch!==currentBranch) return false;
+    if(q&&!p.title.toLowerCase().includes(q)&&!p.authors.toLowerCase().includes(q)&&!(p.tags||[]).join(' ').toLowerCase().includes(q)) return false;
+    if(types&&!types.includes(p.type)) return false;
+    return true;
+  });
+  if(sort==='added-desc') list.sort((a,b)=>b.addedAt-a.addedAt);
+  else if(sort==='year-desc') list.sort((a,b)=>b.year-a.year);
+  else if(sort==='year-asc') list.sort((a,b)=>a.year-b.year);
+  else if(sort==='citas-desc') list.sort((a,b)=>(b.citas||0)-(a.citas||0));
+  else if(sort==='title-asc') list.sort((a,b)=>a.title.localeCompare(b.title));
+  renderPapers(list);
+  const rc=document.getElementById('result-count');
+  if(rc) rc.textContent=`· ${list.length} paper${list.length!==1?'s':''}`;
+}
+
+function renderPapers(list){
+  const c=document.getElementById('papers-container');
+  if(!list.length){
+    c.innerHTML=`<div class="lib-empty" style="grid-column:1/-1;">
+      <div class="lib-empty-icon">📭</div>
+      <div class="lib-empty-title">Biblioteca vacía</div>
+      <div class="lib-empty-sub">Añade tu primer paper con el botón superior.</div>
+      <button class="btn btn-gold" onclick="openAdd()">+ Añadir paper</button>
+    </div>`;return;
+  }
+  c.innerHTML=list.map((p,i)=>{
+    const b=BM[p.branch]||BM.all;
+    const lm=currentView==='list'?' list-mode':'';
+    return `<article class="pcard${lm}" style="--accent:${b.color};animation-delay:${Math.min(i*30,250)}ms" onclick="openDetail(${p.id})" role="button" tabindex="0">
+      <div class="pcard-top">
+        <span class="pbadge" style="background:${b.color}18;color:${b.color};border:1px solid ${b.color}28;">${b.name}</span>
+        <span class="pcard-year">${p.year}</span>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-title">${p.title}</div>
+        <div class="pcard-authors">${p.authors}</div>
+        ${p.abstract?`<div class="pcard-abstract">${p.abstract}</div>`:''}
+      </div>
+      <div class="pcard-tags">${(p.tags||[]).map(t=>`<span class="ptag">${t}</span>`).join('')}${p.hasPDF?'<span class="pdf-chip">📄 PDF</span>':''}</div>
+      <div class="pcard-foot">
+        <span class="pcard-journal">${p.journal||'—'}</span>
+        <div class="pcard-actions" onclick="event.stopPropagation()">
+          <span style="font-size:11px;color:var(--ink4);font-family:var(--font-m);">${p.citas||0} cit.</span>
+          ${p.doi?`<a class="btn-icon" href="${p.doi}" target="_blank" rel="noopener" title="Ver online" style="text-decoration:none;">↗</a>`:''}
+          <button class="btn-icon" onclick="deletePaper(${p.id},event)" title="Eliminar" style="font-size:12px;">🗑</button>
+        </div>
+      </div>
+    </article>`;
+  }).join('');
+}
+
+function setView(v){
+  currentView=v;
+  document.getElementById('papers-container').className=v==='grid'?'papers-grid':'papers-list';
+  document.getElementById('vg').className='vbtn'+(v==='grid'?' active':'');
+  document.getElementById('vl').className='vbtn'+(v==='list'?' active':'');
+  applyFilters();
+}
+
+// ── ADD PAPER ──
+function populateBranchSelects(){
+  const opts=BRANCHES.filter(b=>b.id!=='all').map(b=>`<option value="${b.id}">${b.name}</option>`).join('');
+  document.getElementById('p-branch').innerHTML=opts;
+  document.getElementById('m-branch').innerHTML=opts;
+}
+
+function openAdd(){
+  addedFile=null;
+  document.getElementById('file-preview-box').innerHTML='';
+  document.getElementById('progress-box').style.display='none';
+  ['p-title','p-authors','p-year','p-citas','p-journal','p-abstract','p-findings','p-tags','p-doi',
+   'm-title','m-authors','m-year','m-citas','m-journal','m-abstract','m-findings','m-tags','m-doi','doi-inp'].forEach(id=>{
+    const el=document.getElementById(id); if(el) el.value='';
+  });
+  document.getElementById('doi-status').textContent='';
+  // Reset to PDF tab
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.tab-pane').forEach(p=>p.classList.remove('active'));
+  document.querySelector('.tab-btn[data-tab="tab-pdf"]').classList.add('active');
+  document.getElementById('tab-pdf').classList.add('active');
+  openOv('add-overlay');
+}
+
+function switchAddTab(btn,tabId){
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.tab-pane').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(tabId).classList.add('active');
+}
+
+// Drop zone
+function setupDrop(){
+  const dz=document.getElementById('drop-zone');
+  dz.addEventListener('dragover',e=>{e.preventDefault();dz.classList.add('dragover');});
+  dz.addEventListener('dragleave',()=>dz.classList.remove('dragover'));
+  dz.addEventListener('drop',e=>{
+    e.preventDefault();dz.classList.remove('dragover');
+    const f=e.dataTransfer.files[0];
+    if(f&&f.type==='application/pdf') handleFile(f);
+    else showToast('Solo se aceptan PDFs','err');
+  });
+}
+
+function handleFile(file){
+  if(!file) return;
+  if(file.size>52428800){showToast('PDF supera 50 MB','err');return;}
+  const pb=document.getElementById('progress-box');
+  const pf=document.getElementById('progress-fill');
+  const pl=document.getElementById('progress-label');
+  document.getElementById('file-preview-box').innerHTML=`<div class="file-preview">
+    <span style="font-size:1.4rem;">📄</span>
+    <div style="flex:1;min-width:0;"><div class="fp-name">${file.name}</div><div class="fp-size">${(file.size/1024/1024).toFixed(2)} MB</div></div>
+    <span style="color:#27ae60;font-size:16px;">✓</span>
+  </div>`;
+  pb.style.display='block';pf.style.width='0%';pl.textContent='Leyendo archivo...';
+  const reader=new FileReader();
+  reader.onprogress=e=>{if(e.lengthComputable) pf.style.width=Math.round(e.loaded/e.total*60)+'%';};
+  reader.onload=async e=>{
+    pf.style.width='70%';pl.textContent='Procesando PDF...';
+    addedFile={name:file.name,size:file.size,data:e.target.result};
+    try{
+      if(typeof pdfjsLib!=='undefined'){
+        const doc=await pdfjsLib.getDocument({data:e.target.result.slice(0)}).promise;
+        const meta=await doc.getMetadata().catch(()=>({}));
+        if(meta.info?.Title?.trim()&&!document.getElementById('p-title').value)
+          document.getElementById('p-title').value=meta.info.Title.trim();
+        if(meta.info?.Author&&!document.getElementById('p-authors').value)
+          document.getElementById('p-authors').value=meta.info.Author.trim();
+        const ym=meta.info?.CreationDate?.match(/(\d{4})/);
+        if(ym&&!document.getElementById('p-year').value)
+          document.getElementById('p-year').value=ym[1];
+      }
+    }catch(e_){}
+    pf.style.width='100%';pl.textContent='✓ Listo';
+    setTimeout(()=>pb.style.display='none',1500);
+  };
+  reader.readAsArrayBuffer(file);
+}
+
+// DOI lookup
+async function lookupDOI(){
+  const raw=document.getElementById('doi-inp').value.trim();
+  if(!raw){showToast('Introduce un DOI','err');return;}
+  const doi=raw.replace(/^https?:\/\/doi\.org\//,'');
+  const st=document.getElementById('doi-status');
+  st.className='doi-status doi-loading';st.textContent='⟳ Buscando en CrossRef...';
+  document.getElementById('doi-btn').textContent='...';
+  try{
+    const r=await fetch(`https://api.crossref.org/works/${encodeURIComponent(doi)}`);
+    if(!r.ok) throw 0;
+    const {message:w}=await r.json();
+    document.getElementById('m-title').value=(w.title||[''])[0];
+    document.getElementById('m-authors').value=(w.author||[]).map(a=>a.family?a.family+', '+(a.given||'')[0]+'.':a.name||'').filter(Boolean).join('; ');
+    const yr=w.published?.['date-parts']?.[0]?.[0];
+    if(yr) document.getElementById('m-year').value=yr;
+    document.getElementById('m-journal').value=(w['container-title']||[])[0]||w.publisher||'';
+    document.getElementById('m-abstract').value=(w.abstract||'').replace(/<[^>]+>/g,'').trim();
+    document.getElementById('m-doi').value=`https://doi.org/${doi}`;
+    st.className='doi-status doi-ok';st.textContent='✓ Metadatos obtenidos — revisa y completa los campos';
+    showToast('Datos cargados desde CrossRef','ok');
+  }catch{
+    st.className='doi-status doi-err';st.textContent='✕ No encontrado — introduce los datos manualmente';
+  }
+  document.getElementById('doi-btn').textContent='Buscar';
+}
+
+async function savePaper(){
+  const isManual=document.getElementById('tab-manual').classList.contains('active');
+  const x=isManual?'m':'p';
+  const title=document.getElementById(`${x}-title`).value.trim();
+  const branch=document.getElementById(`${x}-branch`).value;
+  if(!title){showToast('El título es obligatorio','err');return;}
+  if(!branch){showToast('Selecciona una rama','err');return;}
+  const id=Date.now();
+  const tags=(document.getElementById(`${x}-tags`).value||'').split(',').map(t=>t.trim()).filter(Boolean);
+  const paper={
+    id,branch,title,
+    authors:document.getElementById(`${x}-authors`).value.trim()||'—',
+    year:parseInt(document.getElementById(`${x}-year`).value)||new Date().getFullYear(),
+    citas:parseInt(document.getElementById(`${x}-citas`).value)||0,
+    type:document.getElementById(`${x}-type`).value,
+    journal:document.getElementById(`${x}-journal`).value.trim(),
+    abstract:document.getElementById(`${x}-abstract`).value.trim(),
+    findings:document.getElementById(`${x}-findings`).value.trim(),
+    tags,doi:document.getElementById(`${x}-doi`).value.trim(),
+    hasPDF:false,addedAt:id,notes:'',
+  };
+  if(!isManual&&addedFile){
+    paper.hasPDF=true;
+    await dbPut('pdfs',{id,data:addedFile.data,name:addedFile.name});
+  }
+  await dbPut('papers',paper);
+  papers=await dbAll('papers');
+  buildBranchList();applyFilters();renderProfilePapers();renderStats();
+  closeOv(null,'add-overlay');
+  showToast('Paper guardado','ok');
+  addedFile=null;
+}
+
+// ── DETAIL ──
+async function openDetail(id){
+  const p=papers.find(x=>x.id===id);if(!p) return;
+  const b=BM[p.branch]||BM.all;
+  const panel=document.getElementById('detail-panel');
+  panel.innerHTML=`
+    <button class="panel-close" onclick="closeOv(null,'detail-overlay')">✕</button>
+    <div class="det-head">
+      <div class="det-badge-row"><span class="pbadge" style="background:${b.color}18;color:${b.color};border:1px solid ${b.color}28;">${b.name}</span><span style="margin-left:8px;font-family:var(--font-m);font-size:10px;color:var(--ink4);">${p.type} · ${p.year}</span></div>
+      <div class="det-title">${p.title}</div>
+      <div class="det-authors">${p.authors}</div>
+    </div>
+    <div class="det-metrics">
+      <div class="dmet"><div class="dmet-n">${p.citas||0}</div><div class="dmet-l">Citas</div></div>
+      <div class="dmet"><div class="dmet-n">${p.year}</div><div class="dmet-l">Año</div></div>
+      <div class="dmet"><div class="dmet-n">${p.citas>=100?'🔥':p.citas>=20?'📈':'🌱'}</div><div class="dmet-l">Impacto</div></div>
+      <div class="dmet"><div class="dmet-n">${p.hasPDF?'📄':'—'}</div><div class="dmet-l">${p.hasPDF?'PDF listo':'Sin PDF'}</div></div>
+    </div>
+    <div class="det-body">
+      ${p.hasPDF?`<div class="dsec"><button onclick="openPDF(${p.id})" style="width:100%;display:flex;align-items:center;gap:.75rem;background:var(--teal-bg);border:1px solid rgba(30,110,106,.2);border-radius:var(--r);padding:.85rem 1rem;cursor:pointer;color:var(--teal);font-size:13px;font-family:var(--font-b);transition:all .18s;" onmouseover="this.style.borderColor='var(--teal)'" onmouseout="this.style.borderColor='rgba(30,110,106,.2)'">
+        <span style="font-size:1.4rem;">📄</span><span><strong>Leer PDF</strong><br><small style="opacity:.6;font-size:11px;">Visor integrado</small></span><span style="margin-left:auto;">→</span>
+      </button></div>`:''}
+      ${p.abstract?`<div class="dsec"><h4>Abstract</h4><p>${p.abstract}</p></div>`:''}
+      ${p.findings?`<div class="dsec"><h4>Hallazgos principales</h4><p>${p.findings}</p></div>`:''}
+      ${(p.tags||[]).length?`<div class="dsec"><h4>Palabras clave</h4><div style="display:flex;flex-wrap:wrap;gap:5px;">${p.tags.map(t=>`<span class="ptag">${t}</span>`).join('')}</div></div>`:''}
+      ${p.journal?`<div class="dsec"><h4>Publicado en</h4><p style="font-style:italic;">${p.journal}</p></div>`:''}
+      <div class="dsec">
+        <h4>Mis notas</h4>
+        <textarea class="notes-area" id="notes-${p.id}" placeholder="Escribe tus anotaciones sobre este paper...">${p.notes||''}</textarea>
+        <div style="display:flex;align-items:center;gap:10px;margin-top:6px;">
+          <button class="btn btn-outline btn-sm" onclick="saveNotes(${p.id})">Guardar notas</button>
+          <span class="notes-saved" id="ns-${p.id}">✓ Guardado</span>
+        </div>
+      </div>
+    </div>
+    <div class="det-foot">
+      ${p.doi?`<a class="btn btn-gold btn-sm" href="${p.doi}" target="_blank" rel="noopener" style="text-decoration:none;">Ver online ↗</a>`:''}
+      <button class="btn btn-outline btn-sm" onclick="closeOv(null,'detail-overlay')">Cerrar</button>
+      <button class="btn btn-sm" style="margin-left:auto;background:rgba(184,58,58,.12);color:#b83a3a;border:1px solid transparent;" onclick="deletePaper(${p.id},null,true)">Eliminar</button>
+    </div>`;
+  openOv('detail-overlay');
+}
+
+async function saveNotes(id){
+  const el=document.getElementById(`notes-${id}`);if(!el) return;
+  const p=papers.find(x=>x.id===id);if(!p) return;
+  p.notes=el.value;await dbPut('papers',p);
+  const ns=document.getElementById(`ns-${id}`);ns.classList.add('show');
+  setTimeout(()=>ns.classList.remove('show'),2000);
+}
+
+// ── PDF VIEWER ──
+async function openPDF(pid){
+  const rec=await dbGet('pdfs',pid);if(!rec){showToast('PDF no encontrado','err');return;}
+  const p=papers.find(x=>x.id===pid);
+  document.getElementById('pdf-bar-title').textContent=p?.title||'PDF';
+  pdfPage_=1;
+  openOv('pdf-overlay');
+  try{
+    pdfDoc=await pdfjsLib.getDocument({data:rec.data.slice(0)}).promise;
+    document.getElementById('pdf-info').textContent=`1 / ${pdfDoc.numPages}`;
+    renderPage();
+  }catch{showToast('Error cargando PDF','err');closeOv(null,'pdf-overlay');}
+}
+async function renderPage(){
+  if(!pdfDoc) return;
+  const zoom=parseFloat(document.getElementById('pdf-zoom').value)||1;
+  const page=await pdfDoc.getPage(pdfPage_);
+  const vp=page.getViewport({scale:zoom*1.5});
+  const canvas=document.getElementById('pdf-canvas');
+  canvas.height=vp.height;canvas.width=vp.width;
+  canvas.style.maxWidth='100%';
+  await page.render({canvasContext:canvas.getContext('2d'),viewport:vp}).promise;
+  document.getElementById('pdf-info').textContent=`${pdfPage_} / ${pdfDoc.numPages}`;
+}
+function pdfPage(d){if(!pdfDoc) return;const n=pdfPage_+d;if(n<1||n>pdfDoc.numPages) return;pdfPage_=n;renderPage();}
+
+// ── DELETE ──
+async function deletePaper(id,evt,fromDetail){
+  if(evt) evt.stopPropagation();
+  if(!confirm('¿Eliminar este paper y su PDF?')) return;
+  await dbDel('papers',id);await dbDel('pdfs',id).catch(()=>{});
+  papers=await dbAll('papers');
+  if(fromDetail) closeOv(null,'detail-overlay');
+  buildBranchList();applyFilters();renderProfilePapers();renderStats();
+  showToast('Paper eliminado','ok');
+}
+
+// ── OVERLAYS ──
+function openOv(id){document.getElementById(id).classList.add('open');document.body.style.overflow='hidden';}
+function closeOv(e,id){if(e&&e.target.id!==id) return;document.getElementById(id).classList.remove('open');document.body.style.overflow='';}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){['add-overlay','detail-overlay','pdf-overlay','edit-profile-overlay'].forEach(id=>document.getElementById(id).classList.remove('open'));document.body.style.overflow='';}});
+
+// ── TOAST ──
+let tt;
+function showToast(msg,type='ok'){
+  const t=document.getElementById('toast');
+  t.className=`toast ${type} show`;t.innerHTML=msg;
+  clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+init();
+</script>
+</body>
+</html>
